@@ -1,0 +1,45 @@
+<mvc:View
+    controllerName="com.omverro.portal.buyer.controller.ModulePage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="buyerassetMasterPage" title="Asset Master" showNavButton="false">
+        <content>
+            <VBox id="buyerassetMasterContent" width="100%" class="sapUiResponsiveContentPadding">
+                <Title id="buyerassetMasterTitle" text="Asset Master" level="H1"/>
+                <Text id="buyerassetMasterDescription" text="Maintain asset records and review asset information." class="sapUiSmallMarginBottom"/>
+                <MessageStrip id="buyerassetMasterInfo" text="This buyer workspace is ready for its business form, workflow and backend data integration." type="Information" showIcon="true" showCloseButton="false" class="sapUiSmallMarginBottom"/>
+                <Toolbar id="buyerassetMasterToolbar">
+                    <Title id="buyerassetMasterWorklistTitle" text="Worklist" level="H2"/>
+                    <ToolbarSpacer/>
+                    <Button id="buyerassetMasterAction" text="Add Asset" icon="sap-icon://add" type="Emphasized" press=".onPrimaryAction"/>
+                </Toolbar>
+                <Table id="buyerassetMasterTable" inset="false" growing="true" growingThreshold="10">
+                    <columns>
+                        <Column id="buyerassetMasterRefCol"><Text text="Reference"/></Column>
+                        <Column id="buyerassetMasterDescCol"><Text text="Description"/></Column>
+                        <Column id="buyerassetMasterOwnerCol"><Text text="Owner / Supplier"/></Column>
+                        <Column id="buyerassetMasterStatusCol"><Text text="Status"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem id="buyerassetMasterRow1">
+                            <cells>
+                                <Text text="OMV-0001"/>
+                                <Text text="Asset Master sample record"/>
+                                <Text text="Sample business partner"/>
+                                <ObjectStatus text="In Progress" state="Warning"/>
+                            </cells>
+                        </ColumnListItem>
+                        <ColumnListItem id="buyerassetMasterRow2">
+                            <cells>
+                                <Text text="OMV-0002"/>
+                                <Text text="Sample record – replace with live data"/>
+                                <Text text="Sample business partner"/>
+                                <ObjectStatus text="Completed" state="Success"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

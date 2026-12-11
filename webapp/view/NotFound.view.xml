@@ -1,0 +1,13 @@
+<mvc:View
+    controllerName="com.omverro.portal.controller.NotFound"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="notFoundPage" showHeader="false">
+        <IllustratedMessage id="notFoundMessage" illustrationType="sapIllus-PageNotFound"
+            title="{i18n>notFound.title}" description="{i18n>notFound.description}" enableVerticalResponsiveness="true">
+            <additionalContent>
+                <Button id="notFoundHome" text="{i18n>notFound.action}" type="Emphasized" press=".onGoToStart" />
+            </additionalContent>
+        </IllustratedMessage>
+    </Page>
+</mvc:View>

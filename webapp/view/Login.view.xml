@@ -1,0 +1,49 @@
+<mvc:View
+    controllerName="com.omverro.portal.controller.Login"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+    <Page id="loginPage" showHeader="false" class="omvAuthPage">
+        <FlexBox id="loginLayout" class="omvAuthLayout" justifyContent="Center" alignItems="Stretch">
+            <core:Fragment fragmentName="com.omverro.portal.view.fragment.AuthBrandPanel" type="XML" />
+
+            <VBox id="loginCard" class="omvAuthCard" busy="{loginView>/busy}" busyIndicatorDelay="0">
+                <Image id="loginLogo" src="img/omverro-logo.jpeg" alt="{i18n>appTitle}" class="omvAuthLogo" decorative="false" />
+                <Title id="loginTitle" text="{i18n>login.title}" level="H1" titleStyle="H3" wrapping="true" />
+                <Text id="loginSubtitle" text="{i18n>login.subtitle}" class="omvAuthSubtitle" />
+
+                <MessageStrip id="loginInfoStrip" text="{loginView>/infoMessage}" type="Success" showIcon="true"
+                    visible="{= !!${loginView>/infoMessage} }" class="omvAuthStrip" />
+                <MessageStrip id="loginErrorStrip" text="{loginView>/errorMessage}" type="Error" showIcon="true"
+                    visible="{= !!${loginView>/errorMessage} }" class="omvAuthStrip" />
+
+                <Label id="loginEmailLabel" text="{i18n>field.email}" labelFor="loginEmail" required="true" class="omvAuthLabel" />
+                <Input id="loginEmail" type="Email" value="{loginView>/email}" valueLiveUpdate="true" maxLength="254"
+                    placeholder="{i18n>placeholder.email}" submit=".onSignIn" change=".onFieldChange"
+                    valueState="{loginView>/state/email}" valueStateText="{loginView>/stateText/email}">
+                    <customData><core:CustomData key="field" value="email" /></customData>
+                </Input>
+
+                <Label id="loginPasswordLabel" text="{i18n>field.password}" labelFor="loginPassword" required="true" class="omvAuthLabel" />
+                <Input id="loginPassword" type="{= ${loginView>/showPassword} ? 'Text' : 'Password' }"
+                    value="{loginView>/password}" valueLiveUpdate="true" maxLength="72"
+                    placeholder="{i18n>placeholder.password}" submit=".onSignIn" change=".onFieldChange"
+                    showValueHelp="true" valueHelpIconSrc="{= ${loginView>/showPassword} ? 'sap-icon://hide' : 'sap-icon://show' }"
+                    valueHelpRequest=".onTogglePassword"
+                    valueState="{loginView>/state/password}" valueStateText="{loginView>/stateText/password}">
+                    <customData><core:CustomData key="field" value="password" /></customData>
+                </Input>
+
+                <CheckBox id="loginRememberEmail" text="{i18n>login.rememberEmail}" selected="{loginView>/rememberEmail}" />
+
+                <Button id="loginSubmit" text="{i18n>login.submit}" type="Emphasized" width="100%" press=".onSignIn" class="omvAuthSubmit" />
+
+                <HBox id="loginRegisterRow" justifyContent="Center" alignItems="Center" wrap="Wrap" class="omvAuthFooter">
+                    <Text id="loginRegisterText" text="{i18n>login.noAccount}" class="sapUiTinyMarginEnd" />
+                    <Link id="loginRegisterLink" text="{i18n>login.createAccount}" press=".onGoToRegister" />
+                </HBox>
+                <Text id="loginVendorHint" text="{i18n>login.vendorHint}" class="omvAuthHint" textAlign="Center" width="100%" />
+            </VBox>
+        </FlexBox>
+    </Page>
+</mvc:View>

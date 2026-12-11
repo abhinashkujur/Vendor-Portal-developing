@@ -1,0 +1,73 @@
+<mvc:View
+    controllerName="com.omverro.portal.controller.Register"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+    <Page id="registerPage" showHeader="false" class="omvAuthPage">
+        <FlexBox id="registerLayout" class="omvAuthLayout" justifyContent="Center" alignItems="Stretch">
+            <core:Fragment fragmentName="com.omverro.portal.view.fragment.AuthBrandPanel" type="XML" />
+
+            <VBox id="registerCard" class="omvAuthCard omvAuthCardWide" busy="{registerView>/busy}" busyIndicatorDelay="0">
+                <Image id="registerLogo" src="img/omverro-logo.jpeg" alt="{i18n>appTitle}" class="omvAuthLogo" decorative="false" />
+                <Title id="registerTitle" text="{i18n>register.title}" level="H1" titleStyle="H3" wrapping="true" />
+                <Text id="registerSubtitle" text="{i18n>register.subtitle}" class="omvAuthSubtitle" />
+
+                <MessageStrip id="registerErrorStrip" text="{registerView>/errorMessage}" type="Error" showIcon="true"
+                    visible="{= !!${registerView>/errorMessage} }" class="omvAuthStrip" />
+
+                <Label id="registerNameLabel" text="{i18n>field.fullName}" labelFor="registerFullName" required="true" class="omvAuthLabel" />
+                <Input id="registerFullName" value="{registerView>/form/fullName}" valueLiveUpdate="true" maxLength="100"
+                    placeholder="{i18n>placeholder.fullName}" change=".onFieldChange" submit=".onCreateAccount"
+                    valueState="{registerView>/state/fullName}" valueStateText="{registerView>/stateText/fullName}">
+                    <customData><core:CustomData key="field" value="fullName" /></customData>
+                </Input>
+
+                <Label id="registerEmailLabel" text="{i18n>field.workEmail}" labelFor="registerEmail" required="true" class="omvAuthLabel" />
+                <Input id="registerEmail" type="Email" value="{registerView>/form/email}" valueLiveUpdate="true" maxLength="254"
+                    placeholder="{i18n>placeholder.email}" change=".onFieldChange" submit=".onCreateAccount"
+                    valueState="{registerView>/state/email}" valueStateText="{registerView>/stateText/email}">
+                    <customData><core:CustomData key="field" value="email" /></customData>
+                </Input>
+
+                <Label id="registerCompanyLabel" text="{i18n>field.companyName}" labelFor="registerCompany" required="true" class="omvAuthLabel" />
+                <Input id="registerCompany" value="{registerView>/form/companyName}" valueLiveUpdate="true" maxLength="150"
+                    placeholder="{i18n>placeholder.companyName}" change=".onFieldChange" submit=".onCreateAccount"
+                    valueState="{registerView>/state/companyName}" valueStateText="{registerView>/stateText/companyName}">
+                    <customData><core:CustomData key="field" value="companyName" /></customData>
+                </Input>
+
+                <Label id="registerPasswordLabel" text="{i18n>field.password}" labelFor="registerPassword" required="true" class="omvAuthLabel" />
+                <Input id="registerPassword" type="{= ${registerView>/showPassword} ? 'Text' : 'Password' }"
+                    value="{registerView>/form/password}" valueLiveUpdate="true" maxLength="72"
+                    placeholder="{i18n>placeholder.newPassword}" liveChange=".onPasswordLiveChange" change=".onFieldChange"
+                    submit=".onCreateAccount" showValueHelp="true"
+                    valueHelpIconSrc="{= ${registerView>/showPassword} ? 'sap-icon://hide' : 'sap-icon://show' }"
+                    valueHelpRequest=".onTogglePassword"
+                    valueState="{registerView>/state/password}" valueStateText="{registerView>/stateText/password}">
+                    <customData><core:CustomData key="field" value="password" /></customData>
+                </Input>
+                <FlexBox id="registerPasswordRules" wrap="Wrap" class="omvPasswordRules" items="{registerView>/rules}">
+                    <ObjectStatus text="{registerView>text}"
+                        icon="{= ${registerView>met} ? 'sap-icon://sys-enter-2' : 'sap-icon://circle-task' }"
+                        state="{= ${registerView>met} ? 'Success' : 'None' }" class="omvPasswordRule" />
+                </FlexBox>
+
+                <Label id="registerConfirmLabel" text="{i18n>field.confirmPassword}" labelFor="registerConfirm" required="true" class="omvAuthLabel" />
+                <Input id="registerConfirm" type="{= ${registerView>/showPassword} ? 'Text' : 'Password' }"
+                    value="{registerView>/form/confirmPassword}" valueLiveUpdate="true" maxLength="72"
+                    placeholder="{i18n>placeholder.confirmPassword}" change=".onFieldChange" submit=".onCreateAccount"
+                    valueState="{registerView>/state/confirmPassword}" valueStateText="{registerView>/stateText/confirmPassword}">
+                    <customData><core:CustomData key="field" value="confirmPassword" /></customData>
+                </Input>
+
+                <Button id="registerSubmit" text="{i18n>register.submit}" type="Emphasized" width="100%" press=".onCreateAccount" class="omvAuthSubmit" />
+
+                <HBox id="registerLoginRow" justifyContent="Center" alignItems="Center" wrap="Wrap" class="omvAuthFooter">
+                    <Text id="registerLoginText" text="{i18n>register.haveAccount}" class="sapUiTinyMarginEnd" />
+                    <Link id="registerLoginLink" text="{i18n>register.signIn}" press=".onGoToLogin" />
+                </HBox>
+                <Text id="registerVendorHint" text="{i18n>register.vendorHint}" class="omvAuthHint" textAlign="Center" width="100%" />
+            </VBox>
+        </FlexBox>
+    </Page>
+</mvc:View>

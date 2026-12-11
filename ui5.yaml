@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+# "npm start": SAPUI5 is loaded from ui5.sap.com, /api calls are forwarded to the Spring Boot backend.
+specVersion: "4.0"
+metadata:
+  name: com.omverro.portal
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+        backend:
+          - path: /api
+            url: http://localhost:8080
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+builder:
+  resources:
+    excludes:
+      - /test/**

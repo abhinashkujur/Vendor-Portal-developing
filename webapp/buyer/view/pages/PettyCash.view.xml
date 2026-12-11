@@ -1,0 +1,45 @@
+<mvc:View
+    controllerName="com.omverro.portal.buyer.controller.ModulePage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="buyerpettyCashPage" title="Petty Cash &amp; Cash Advance" showNavButton="false">
+        <content>
+            <VBox id="buyerpettyCashContent" width="100%" class="sapUiResponsiveContentPadding">
+                <Title id="buyerpettyCashTitle" text="Petty Cash &amp; Cash Advance" level="H1"/>
+                <Text id="buyerpettyCashDescription" text="Manage petty cash requests, cash advances, settlements and approvals." class="sapUiSmallMarginBottom"/>
+                <MessageStrip id="buyerpettyCashInfo" text="This buyer workspace is ready for its business form, workflow and backend data integration." type="Information" showIcon="true" showCloseButton="false" class="sapUiSmallMarginBottom"/>
+                <Toolbar id="buyerpettyCashToolbar">
+                    <Title id="buyerpettyCashWorklistTitle" text="Worklist" level="H2"/>
+                    <ToolbarSpacer/>
+                    <Button id="buyerpettyCashAction" text="New Request" icon="sap-icon://add" type="Emphasized" press=".onPrimaryAction"/>
+                </Toolbar>
+                <Table id="buyerpettyCashTable" inset="false" growing="true" growingThreshold="10">
+                    <columns>
+                        <Column id="buyerpettyCashRefCol"><Text text="Reference"/></Column>
+                        <Column id="buyerpettyCashDescCol"><Text text="Description"/></Column>
+                        <Column id="buyerpettyCashOwnerCol"><Text text="Owner / Supplier"/></Column>
+                        <Column id="buyerpettyCashStatusCol"><Text text="Status"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem id="buyerpettyCashRow1">
+                            <cells>
+                                <Text text="OMV-0001"/>
+                                <Text text="Petty Cash &amp; Cash Advance sample record"/>
+                                <Text text="Sample business partner"/>
+                                <ObjectStatus text="In Progress" state="Warning"/>
+                            </cells>
+                        </ColumnListItem>
+                        <ColumnListItem id="buyerpettyCashRow2">
+                            <cells>
+                                <Text text="OMV-0002"/>
+                                <Text text="Sample record – replace with live data"/>
+                                <Text text="Sample business partner"/>
+                                <ObjectStatus text="Completed" state="Success"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,11 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <ResponsivePopover id="notificationsPopover" title="{i18n>shell.notifications}" placement="Bottom" contentWidth="22rem">
+        <VBox alignItems="Center" class="sapUiMediumMargin">
+            <core:Icon src="sap-icon://bell" size="2rem" color="Neutral" class="sapUiSmallMarginBottom" />
+            <Title text="{i18n>notifications.empty.title}" level="H3" titleStyle="H5" wrapping="true" textAlign="Center" />
+            <Text text="{i18n>notifications.empty.description}" textAlign="Center" />
+        </VBox>
+    </ResponsivePopover>
+</core:FragmentDefinition>

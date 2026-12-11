@@ -1,0 +1,253 @@
+<mvc:View
+    controllerName="com.omverro.portal.buyer.controller.BuyerDashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core">
+
+    <tnt:ToolPage id="buyerToolPage" sideExpanded="false">
+        <tnt:sideContent>
+            <tnt:SideNavigation id="buyerSideNavigation">
+                <tnt:NavigationList id="buyerNavigationList" itemSelect=".onNavigationSelect">
+                    <tnt:NavigationListItem id="buyerNavDashboard" text="Dashboard" icon="sap-icon://home" key="dashboard" />
+
+                    <tnt:NavigationListItem id="buyerNavPurchaseRequests" text="Purchase Requests" icon="sap-icon://request" key="purchaseRequests" expanded="false" selectable="false">
+                        <tnt:NavigationListItem id="buyerNavPRCreate" text="PR Creation &amp; Change" key="prCreateChange" />
+                        <tnt:NavigationListItem id="buyerNavPRManagement" text="PR Management" key="prManagement" />
+                        <tnt:NavigationListItem id="buyerNavPRTracking" text="PR Tracking" key="prTracking" />
+                    </tnt:NavigationListItem>
+
+                    <tnt:NavigationListItem id="buyerNavPurchaseOrders" text="Purchase Order" icon="sap-icon://cart" key="purchaseOrder" expanded="false" selectable="false">
+                        <tnt:NavigationListItem id="buyerNavPOManagement" text="PO Management" key="poManagement" />
+                        <tnt:NavigationListItem id="buyerNavPOCreate" text="PO Creation &amp; send" key="poCreateSend" />
+                        <tnt:NavigationListItem id="buyerNavPOTracking" text="PO Tracking" key="poTracking" />
+                    </tnt:NavigationListItem>
+
+                    <tnt:NavigationListItem id="buyerNavInvoice" text="Invoice Management" icon="sap-icon://receipt" key="invoiceManagement" />
+                    <tnt:NavigationListItem id="buyerNavBudget" text="Budget Management" icon="sap-icon://money-bills" key="budgetManagement" />
+                    <tnt:NavigationListItem id="buyerNavCreditNote" text="Credit Note" icon="sap-icon://document" key="creditNote" />
+                    <tnt:NavigationListItem id="buyerNavPettyCash" text="Petty Cash &amp; Cash Advance" icon="sap-icon://wallet" key="pettyCash" />
+                    <tnt:NavigationListItem id="buyerNavSourcing" text="Sourcing - RFP &amp; Reverse Auction" icon="sap-icon://compare" key="sourcing" />
+                    <tnt:NavigationListItem id="buyerNavRFQ" text="Manage RFQ" icon="sap-icon://request" key="manageRFQ" />
+                    <tnt:NavigationListItem id="buyerNavASN" text="Manage ASN" icon="sap-icon://shipping-status" key="manageASN" />
+                    <tnt:NavigationListItem id="buyerNavSuppliers" text="Suppliers" icon="sap-icon://supplier" key="suppliers" />
+                    <tnt:NavigationListItem id="buyerNavOnboarding" text="Vendor Onboarding" icon="sap-icon://add-employee" key="vendorOnboarding" />
+                    <tnt:NavigationListItem id="buyerNavInquiries" text="Inquiries" icon="sap-icon://discussion" key="inquiries" />
+                    <tnt:NavigationListItem id="buyerNavReports" text="Reports" icon="sap-icon://business-objects-experience" key="reports" />
+                    <tnt:NavigationListItem id="buyerNavAssetMaster" text="Asset Master" icon="sap-icon://database" key="assetMaster" />
+                    <tnt:NavigationListItem id="buyerNavBulk" text="Bulk Processing Center" icon="sap-icon://process" key="bulkProcessing" />
+                </tnt:NavigationList>
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+
+        <tnt:mainContents>
+            <Page id="buyerMainPage" showHeader="false" enableScrolling="true">
+                <content>
+                    <VBox id="buyerShell" width="100%" renderType="Bare" class="omvShell">
+<Toolbar id="buyerPageTabBar" class="omvPageTabBar">
+                            <Button id="buyerPageBarTitle" text="My Home" type="Transparent" class="omvPageTabActive"/>
+                        </Toolbar>
+
+                        <VBox id="buyerDashboardContent" width="100%" class="omvDashboardContent">
+                            <HBox id="buyerWelcomeBanner" width="100%" justifyContent="SpaceBetween" alignItems="Center" class="omvWelcomeBanner">
+                                <VBox>
+                                    <Text id="buyerWelcomeEyebrow" text="OMVERRO PROCUREMENT HUB" class="omvWelcomeEyebrow"/>
+                                    <Title id="buyerWelcomeTitle" text="Hi, welcome to your Buyer workspace!" level="H2" class="omvWelcomeTitle"/>
+                                    <Text id="buyerWelcomeDescription" text="Manage purchase requests, purchase orders, suppliers and procurement activities." class="omvWelcomeDescription"/>
+                                </VBox>
+                                <HBox alignItems="Center" class="omvWelcomeActions">
+                                    <Button id="buyerRecapButton" text="Recap" type="Emphasized" press=".onRecap"/>
+                                    <Button id="buyerSettingsButton" text="My Home Settings" type="Default" press=".onHomeSettings"/>
+                                </HBox>
+                            </HBox>
+
+                            <VBox id="buyerTodoSection" class="omvSection">
+                                <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                    <Title id="buyerTodoTitle" text="To-Dos" level="H2"/>
+                                    <Button id="buyerRefreshButton" text="now" icon="sap-icon://refresh" type="Transparent" press=".onRefreshDashboard"/>
+                                </HBox>
+                                <HBox id="buyerTodoTabs" class="omvTabRow">
+                                    <Button id="buyerTasksTab" text="Tasks (0)" type="Transparent" class="omvTabActive"/>
+                                    <Button id="buyerSituationsTab" text="Situations (0)" type="Transparent" class="omvTabButton"/>
+                                </HBox>
+                                <Panel id="buyerTodoEmptyPanel" class="omvEmptyPanel">
+                                    <content>
+                                        <VBox alignItems="Center" justifyContent="Center" class="omvEmptyContent">
+                                            <Title text="You don't have any new tasks." level="H4"/>
+                                            <Text text="You will see them here."/>
+                                        </VBox>
+                                    </content>
+                                </Panel>
+                            </VBox>
+
+                            <layout:Grid id="buyerLowerDashboardGrid" defaultSpan="XL6 L6 M12 S12" hSpacing="1" vSpacing="1" class="omvLowerGrid">
+                                <VBox id="buyerNewsSection" class="omvSection">
+                                    <Title text="News" level="H2"/>
+                                    <Panel id="buyerNewsPanel" class="omvNewsPanel">
+                                        <content>
+                                            <VBox>
+                                                <HBox class="omvNewsVisual" alignItems="Center" justifyContent="Center">
+                                                    <Title text="OMVERRO  |  PROCUREMENT UPDATES" level="H3"/>
+                                                </HBox>
+                                                <VBox class="omvNewsCopy">
+                                                    <Title text="No Updates at This Time" level="H4"/>
+                                                    <Text text="You do not have any new news."/>
+                                                </VBox>
+                                            </VBox>
+                                        </content>
+                                    </Panel>
+                                </VBox>
+
+                                <VBox id="buyerPagesSection" class="omvSection">
+                                    <Title text="Pages" level="H2"/>
+                                    <layout:Grid id="buyerDashboardTilesGrid" defaultSpan="XL3 L3 M6 S6" hSpacing="1" vSpacing="1" class="omvTilesGrid">
+                                        
+                            <Panel id="buyerTilePanel1" class="omvTilePanel omvTileBlue" backgroundDesign="Solid">
+                                <content>
+                                    <Button id="buyerTile1" text="Purchase Requests\nCreate and track requests" icon="sap-icon://request" type="Transparent"
+                                        class="omvDashboardTile" press=".onDashboardTilePress">
+                                        <customData>
+                                            <core:CustomData key="navKey" value="prManagement" writeToDom="false"/>
+                                            <core:CustomData key="navTitle" value="Purchase Requests" writeToDom="false"/>
+                                        </customData>
+                                    </Button>
+                                </content>
+                            </Panel>
+                            <Panel id="buyerTilePanel2" class="omvTilePanel omvTilePink" backgroundDesign="Solid">
+                                <content>
+                                    <Button id="buyerTile2" text="Purchase Orders\nManage orders" icon="sap-icon://cart" type="Transparent"
+                                        class="omvDashboardTile" press=".onDashboardTilePress">
+                                        <customData>
+                                            <core:CustomData key="navKey" value="poManagement" writeToDom="false"/>
+                                            <core:CustomData key="navTitle" value="Purchase Orders" writeToDom="false"/>
+                                        </customData>
+                                    </Button>
+                                </content>
+                            </Panel>
+                            <Panel id="buyerTilePanel3" class="omvTilePanel omvTileOrange" backgroundDesign="Solid">
+                                <content>
+                                    <Button id="buyerTile3" text="Manage RFQ\nSourcing and quotations" icon="sap-icon://document-text" type="Transparent"
+                                        class="omvDashboardTile" press=".onDashboardTilePress">
+                                        <customData>
+                                            <core:CustomData key="navKey" value="manageRFQ" writeToDom="false"/>
+                                            <core:CustomData key="navTitle" value="Manage RFQ" writeToDom="false"/>
+                                        </customData>
+                                    </Button>
+                                </content>
+                            </Panel>
+                            <Panel id="buyerTilePanel4" class="omvTilePanel omvTilePurple" backgroundDesign="Solid">
+                                <content>
+                                    <Button id="buyerTile4" text="Manage ASN\nAdvance shipment notices" icon="sap-icon://shipping-status" type="Transparent"
+                                        class="omvDashboardTile" press=".onDashboardTilePress">
+                                        <customData>
+                                            <core:CustomData key="navKey" value="manageASN" writeToDom="false"/>
+                                            <core:CustomData key="navTitle" value="Manage ASN" writeToDom="false"/>
+                                        </customData>
+                                    </Button>
+                                </content>
+                            </Panel>
+                            <Panel id="buyerTilePanel5" class="omvTilePanel omvTileRed" backgroundDesign="Solid">
+                                <content>
+                                    <Button id="buyerTile5" text="Suppliers\nSupplier directory" icon="sap-icon://supplier" type="Transparent"
+                                        class="omvDashboardTile" press=".onDashboardTilePress">
+                                        <customData>
+                                            <core:CustomData key="navKey" value="suppliers" writeToDom="false"/>
+                                            <core:CustomData key="navTitle" value="Suppliers" writeToDom="false"/>
+                                        </customData>
+                                    </Button>
+                                </content>
+                            </Panel>
+                            <Panel id="buyerTilePanel6" class="omvTilePanel omvTileTeal" backgroundDesign="Solid">
+                                <content>
+                                    <Button id="buyerTile6" text="Vendor Onboarding\nApprove new vendors" icon="sap-icon://add-employee" type="Transparent"
+                                        class="omvDashboardTile" press=".onDashboardTilePress">
+                                        <customData>
+                                            <core:CustomData key="navKey" value="vendorOnboarding" writeToDom="false"/>
+                                            <core:CustomData key="navTitle" value="Vendor Onboarding" writeToDom="false"/>
+                                        </customData>
+                                    </Button>
+                                </content>
+                            </Panel>
+                            <Panel id="buyerTilePanel7" class="omvTilePanel omvTileMagenta" backgroundDesign="Solid">
+                                <content>
+                                    <Button id="buyerTile7" text="Invoice Management\nReview invoices" icon="sap-icon://receipt" type="Transparent"
+                                        class="omvDashboardTile" press=".onDashboardTilePress">
+                                        <customData>
+                                            <core:CustomData key="navKey" value="invoiceManagement" writeToDom="false"/>
+                                            <core:CustomData key="navTitle" value="Invoice Management" writeToDom="false"/>
+                                        </customData>
+                                    </Button>
+                                </content>
+                            </Panel>
+                            <Panel id="buyerTilePanel8" class="omvTilePanel omvTileGreen" backgroundDesign="Solid">
+                                <content>
+                                    <Button id="buyerTile8" text="Reports\nProcurement insights" icon="sap-icon://business-objects-experience" type="Transparent"
+                                        class="omvDashboardTile" press=".onDashboardTilePress">
+                                        <customData>
+                                            <core:CustomData key="navKey" value="reports" writeToDom="false"/>
+                                            <core:CustomData key="navTitle" value="Reports" writeToDom="false"/>
+                                        </customData>
+                                    </Button>
+                                </content>
+                            </Panel>
+                                    </layout:Grid>
+                                </VBox>
+                            </layout:Grid>
+
+                            <VBox id="buyerOverviewSection" class="omvSection">
+                                <Title text="Business Overview" level="H2"/>
+                                <layout:Grid id="buyerKpiGrid" defaultSpan="XL3 L3 M6 S12" hSpacing="1" vSpacing="1">
+                                    
+                            <Panel id="buyerKpi1" headerText="Purchase Requests" class="omvKpiPanel">
+                                <content>
+                                    <VBox>
+                                        <ObjectNumber number="24" emphasized="true"/>
+                                        <Text text="Requests in progress"/>
+                                    </VBox>
+                                </content>
+                            </Panel>
+                            <Panel id="buyerKpi2" headerText="Purchase Orders" class="omvKpiPanel">
+                                <content>
+                                    <VBox>
+                                        <ObjectNumber number="120" emphasized="true"/>
+                                        <Text text="Total purchase orders"/>
+                                    </VBox>
+                                </content>
+                            </Panel>
+                            <Panel id="buyerKpi3" headerText="Pending Approvals" class="omvKpiPanel">
+                                <content>
+                                    <VBox>
+                                        <ObjectNumber number="18" emphasized="true" state="Warning"/>
+                                        <Text text="Awaiting your action"/>
+                                    </VBox>
+                                </content>
+                            </Panel>
+                            <Panel id="buyerKpi4" headerText="Active Suppliers" class="omvKpiPanel">
+                                <content>
+                                    <VBox>
+                                        <ObjectNumber number="32" emphasized="true" state="Success"/>
+                                        <Text text="Registered suppliers"/>
+                                    </VBox>
+                                </content>
+                            </Panel>
+                                </layout:Grid>
+                            </VBox>
+
+                            <Panel id="buyerRecentPanel" headerText="Recent Purchase Orders" class="omvSection">
+                                <content>
+                                    <Table id="buyerRecentTable" inset="false">
+                                        <columns><Column><Text text="PO Number"/></Column><Column><Text text="Supplier"/></Column><Column><Text text="Amount"/></Column><Column><Text text="Status"/></Column></columns>
+                                        <items><ColumnListItem id="buyerRecentRow1"><cells><Text text="4500001001"/><Text text="ABC Traders"/><Text text="₹45,000"/><ObjectStatus text="Approved" state="Success"/></cells></ColumnListItem><ColumnListItem id="buyerRecentRow2"><cells><Text text="4500001002"/><Text text="XYZ Suppliers"/><Text text="₹28,500"/><ObjectStatus text="Pending" state="Warning"/></cells></ColumnListItem><ColumnListItem id="buyerRecentRow3"><cells><Text text="4500001003"/><Text text="Global Tech"/><Text text="₹75,000"/><ObjectStatus text="Approved" state="Success"/></cells></ColumnListItem></items>
+                                    </Table>
+                                </content>
+                            </Panel>
+                        </VBox>
+
+                        <VBox id="buyerModulePageHost" width="100%" visible="false" class="omvModuleHost"/>
+                    </VBox>
+                </content>
+            </Page>
+        </tnt:mainContents>
+    </tnt:ToolPage>
+</mvc:View>

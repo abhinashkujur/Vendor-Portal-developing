@@ -1,0 +1,45 @@
+<mvc:View
+    controllerName="com.omverro.portal.buyer.controller.ModulePage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="buyerbulkProcessingPage" title="Bulk Processing Center" showNavButton="false">
+        <content>
+            <VBox id="buyerbulkProcessingContent" width="100%" class="sapUiResponsiveContentPadding">
+                <Title id="buyerbulkProcessingTitle" text="Bulk Processing Center" level="H1"/>
+                <Text id="buyerbulkProcessingDescription" text="Upload and process procurement data in bulk." class="sapUiSmallMarginBottom"/>
+                <MessageStrip id="buyerbulkProcessingInfo" text="This buyer workspace is ready for its business form, workflow and backend data integration." type="Information" showIcon="true" showCloseButton="false" class="sapUiSmallMarginBottom"/>
+                <Toolbar id="buyerbulkProcessingToolbar">
+                    <Title id="buyerbulkProcessingWorklistTitle" text="Worklist" level="H2"/>
+                    <ToolbarSpacer/>
+                    <Button id="buyerbulkProcessingAction" text="Upload File" icon="sap-icon://add" type="Emphasized" press=".onPrimaryAction"/>
+                </Toolbar>
+                <Table id="buyerbulkProcessingTable" inset="false" growing="true" growingThreshold="10">
+                    <columns>
+                        <Column id="buyerbulkProcessingRefCol"><Text text="Reference"/></Column>
+                        <Column id="buyerbulkProcessingDescCol"><Text text="Description"/></Column>
+                        <Column id="buyerbulkProcessingOwnerCol"><Text text="Owner / Supplier"/></Column>
+                        <Column id="buyerbulkProcessingStatusCol"><Text text="Status"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem id="buyerbulkProcessingRow1">
+                            <cells>
+                                <Text text="OMV-0001"/>
+                                <Text text="Bulk Processing Center sample record"/>
+                                <Text text="Sample business partner"/>
+                                <ObjectStatus text="In Progress" state="Warning"/>
+                            </cells>
+                        </ColumnListItem>
+                        <ColumnListItem id="buyerbulkProcessingRow2">
+                            <cells>
+                                <Text text="OMV-0002"/>
+                                <Text text="Sample record – replace with live data"/>
+                                <Text text="Sample business partner"/>
+                                <ObjectStatus text="Completed" state="Success"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

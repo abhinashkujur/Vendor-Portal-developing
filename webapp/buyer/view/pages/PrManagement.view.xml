@@ -1,0 +1,45 @@
+<mvc:View
+    controllerName="com.omverro.portal.buyer.controller.ModulePage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="buyerprManagementPage" title="PR Management" showNavButton="false">
+        <content>
+            <VBox id="buyerprManagementContent" width="100%" class="sapUiResponsiveContentPadding">
+                <Title id="buyerprManagementTitle" text="PR Management" level="H1"/>
+                <Text id="buyerprManagementDescription" text="Review, manage and process purchase requests submitted by business teams." class="sapUiSmallMarginBottom"/>
+                <MessageStrip id="buyerprManagementInfo" text="This buyer workspace is ready for its business form, workflow and backend data integration." type="Information" showIcon="true" showCloseButton="false" class="sapUiSmallMarginBottom"/>
+                <Toolbar id="buyerprManagementToolbar">
+                    <Title id="buyerprManagementWorklistTitle" text="Worklist" level="H2"/>
+                    <ToolbarSpacer/>
+                    <Button id="buyerprManagementAction" text="Create Purchase Request" icon="sap-icon://add" type="Emphasized" press=".onPrimaryAction"/>
+                </Toolbar>
+                <Table id="buyerprManagementTable" inset="false" growing="true" growingThreshold="10">
+                    <columns>
+                        <Column id="buyerprManagementRefCol"><Text text="Reference"/></Column>
+                        <Column id="buyerprManagementDescCol"><Text text="Description"/></Column>
+                        <Column id="buyerprManagementOwnerCol"><Text text="Owner / Supplier"/></Column>
+                        <Column id="buyerprManagementStatusCol"><Text text="Status"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem id="buyerprManagementRow1">
+                            <cells>
+                                <Text text="OMV-0001"/>
+                                <Text text="PR Management sample record"/>
+                                <Text text="Sample business partner"/>
+                                <ObjectStatus text="In Progress" state="Warning"/>
+                            </cells>
+                        </ColumnListItem>
+                        <ColumnListItem id="buyerprManagementRow2">
+                            <cells>
+                                <Text text="OMV-0002"/>
+                                <Text text="Sample record – replace with live data"/>
+                                <Text text="Sample business partner"/>
+                                <ObjectStatus text="Completed" state="Success"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

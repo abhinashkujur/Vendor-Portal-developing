@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+# "npm run start-local": SAPUI5 libraries are downloaded once from npm and served locally
+# (use this when ui5.sap.com is not reachable). /api is forwarded to the Spring Boot backend.
+specVersion: "4.0"
+metadata:
+  name: com.omverro.portal
+type: application
+framework:
+  name: SAPUI5
+  version: 1.154.0
+  libraries:
+    - name: sap.m
+    - name: sap.ui.core
+    - name: sap.ui.layout
+    - name: sap.tnt
+    - name: sap.f
+    - name: themelib_sap_horizon
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false
+        backend:
+          - path: /api
+            url: http://localhost:8080
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300

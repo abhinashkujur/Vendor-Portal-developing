@@ -1,0 +1,6 @@
+<mvc:View
+    controllerName="com.omverro.portal.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true">
+    <mvc:XMLView id="buyerDashboardView" viewName="com.omverro.portal.buyer.view.BuyerDashboard"/>
+</mvc:View>

@@ -1,0 +1,17 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <VBox class="omvAuthBrand" visible="{= !${device>/system/phone} }" justifyContent="SpaceBetween">
+        <VBox>
+            <Text text="{i18n>brand.eyebrow}" class="omvAuthBrandEyebrow" />
+            <Title text="{i18n>brand.headline}" level="H2" wrapping="true" class="omvAuthBrandHeadline" />
+            <Text text="{i18n>brand.description}" class="omvAuthBrandText" />
+            <VBox class="omvAuthBrandPoints">
+                <HBox alignItems="Center"><core:Icon src="sap-icon://request" class="omvAuthBrandIcon" /><Text text="{i18n>brand.point.requisitions}" /></HBox>
+                <HBox alignItems="Center"><core:Icon src="sap-icon://supplier" class="omvAuthBrandIcon" /><Text text="{i18n>brand.point.suppliers}" /></HBox>
+                <HBox alignItems="Center"><core:Icon src="sap-icon://receipt" class="omvAuthBrandIcon" /><Text text="{i18n>brand.point.invoices}" /></HBox>
+            </VBox>
+        </VBox>
+        <Text text="{i18n>brand.copyright}" class="omvAuthBrandCopyright" />
+    </VBox>
+</core:FragmentDefinition>

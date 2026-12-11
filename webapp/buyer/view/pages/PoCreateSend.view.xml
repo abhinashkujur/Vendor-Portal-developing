@@ -1,0 +1,45 @@
+<mvc:View
+    controllerName="com.omverro.portal.buyer.controller.ModulePage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="buyerpoCreateSendPage" title="PO Creation &amp; send" showNavButton="false">
+        <content>
+            <VBox id="buyerpoCreateSendContent" width="100%" class="sapUiResponsiveContentPadding">
+                <Title id="buyerpoCreateSendTitle" text="PO Creation &amp; send" level="H1"/>
+                <Text id="buyerpoCreateSendDescription" text="Create purchase orders and prepare them for sending to suppliers." class="sapUiSmallMarginBottom"/>
+                <MessageStrip id="buyerpoCreateSendInfo" text="This buyer workspace is ready for its business form, workflow and backend data integration." type="Information" showIcon="true" showCloseButton="false" class="sapUiSmallMarginBottom"/>
+                <Toolbar id="buyerpoCreateSendToolbar">
+                    <Title id="buyerpoCreateSendWorklistTitle" text="Worklist" level="H2"/>
+                    <ToolbarSpacer/>
+                    <Button id="buyerpoCreateSendAction" text="Create Purchase Order" icon="sap-icon://add" type="Emphasized" press=".onPrimaryAction"/>
+                </Toolbar>
+                <Table id="buyerpoCreateSendTable" inset="false" growing="true" growingThreshold="10">
+                    <columns>
+                        <Column id="buyerpoCreateSendRefCol"><Text text="Reference"/></Column>
+                        <Column id="buyerpoCreateSendDescCol"><Text text="Description"/></Column>
+                        <Column id="buyerpoCreateSendOwnerCol"><Text text="Owner / Supplier"/></Column>
+                        <Column id="buyerpoCreateSendStatusCol"><Text text="Status"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem id="buyerpoCreateSendRow1">
+                            <cells>
+                                <Text text="OMV-0001"/>
+                                <Text text="PO Creation &amp; send sample record"/>
+                                <Text text="Sample business partner"/>
+                                <ObjectStatus text="In Progress" state="Warning"/>
+                            </cells>
+                        </ColumnListItem>
+                        <ColumnListItem id="buyerpoCreateSendRow2">
+                            <cells>
+                                <Text text="OMV-0002"/>
+                                <Text text="Sample record – replace with live data"/>
+                                <Text text="Sample business partner"/>
+                                <ObjectStatus text="Completed" state="Success"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

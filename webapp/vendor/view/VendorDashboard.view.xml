@@ -1,0 +1,342 @@
+<mvc:View
+    controllerName="com.omverro.portal.vendor.controller.VendorDashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core">
+
+    <tnt:ToolPage id="vdToolPage" sideExpanded="false">
+        <tnt:sideContent>
+            <tnt:SideNavigation id="vdSideNavigation">
+
+                <tnt:NavigationList
+                    id="vdNavigationList"
+                    itemSelect=".onNavigationSelect">
+
+                    <tnt:NavigationListItem
+                        id="vdNavDashboard"
+                        text="Dashboard"
+                        icon="sap-icon://home"
+                        key="dashboard"/>
+
+                    <tnt:NavigationListItem
+                        id="vdNavProcurement"
+                        text="Procurement"
+                        icon="sap-icon://cart"
+                        key="procurement" expanded="false" selectable="false">
+
+                        <tnt:NavigationListItem
+                            id="vdNavPurchaseOrders"
+                            text="Purchase Orders"
+                            key="purchaseOrders"/>
+
+                        <tnt:NavigationListItem
+                            id="vdNavAcknowledgements"
+                            text="PO Acknowledgements"
+                            key="acknowledgements"/>
+
+                        <tnt:NavigationListItem
+                            id="vdNavQuotations"
+                            text="RFQs and Quotations"
+                            key="quotations"/>
+
+                    </tnt:NavigationListItem>
+
+                    <tnt:NavigationListItem
+                        id="vdNavDelivery"
+                        text="Delivery Management"
+                        icon="sap-icon://shipping-status"
+                        key="delivery" expanded="false" selectable="false">
+
+                        <tnt:NavigationListItem
+                            id="vdNavCreateASN"
+                            text="Create ASN"
+                            key="createASN"/>
+
+                        <tnt:NavigationListItem
+                            id="vdNavManageASN"
+                            text="Manage ASN"
+                            key="manageASN"/>
+
+                        <tnt:NavigationListItem
+                            id="vdNavTracking"
+                            text="Delivery Tracking"
+                            key="deliveryTracking"/>
+
+                    </tnt:NavigationListItem>
+
+                    <tnt:NavigationListItem
+                        id="vdNavProducts"
+                        text="Products and Inventory"
+                        icon="sap-icon://product"
+                        key="products" expanded="false" selectable="false">
+
+                        <tnt:NavigationListItem
+                            id="vdNavCatalogue"
+                            text="Product Catalogue"
+                            key="catalogue"/>
+
+                        <tnt:NavigationListItem
+                            id="vdNavInventory"
+                            text="Inventory"
+                            key="inventory"/>
+
+                    </tnt:NavigationListItem>
+
+                    <tnt:NavigationListItem
+                        id="vdNavFinance"
+                        text="Finance"
+                        icon="sap-icon://money-bills"
+                        key="finance" expanded="false" selectable="false">
+
+                        <tnt:NavigationListItem
+                            id="vdNavInvoices"
+                            text="Invoices"
+                            key="invoices"/>
+
+                        <tnt:NavigationListItem
+                            id="vdNavPayments"
+                            text="Payments"
+                            key="payments"/>
+
+                        <tnt:NavigationListItem
+                            id="vdNavCreditNotes"
+                            text="Credit Notes"
+                            key="creditNotes"/>
+
+                    </tnt:NavigationListItem>
+
+                    <tnt:NavigationListItem
+                        id="vdNavReports"
+                        text="Reports and Performance"
+                        icon="sap-icon://business-objects-experience"
+                        key="reports"/>
+
+                    <tnt:NavigationListItem
+                        id="vdNavSupport"
+                        text="Support and Communication"
+                        icon="sap-icon://discussion"
+                        key="support"/>
+
+                    <tnt:NavigationListItem
+                        id="vdNavSettings"
+                        text="Account and Settings"
+                        icon="sap-icon://settings"
+                        key="settings"/>
+
+                </tnt:NavigationList>
+
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+
+        <tnt:mainContents>
+            <Page id="vdMainPage" showHeader="false" enableScrolling="true">
+                <content>
+                    <VBox id="vdShell" width="100%" renderType="Bare" class="omvShell">
+<Toolbar id="vdPageTabBar" class="omvPageTabBar">
+                            <Button id="vdPageBarTitle" text="My Home" type="Transparent" class="omvPageTabActive"/>
+                        </Toolbar>
+
+                        <VBox id="vdDashboardContent" width="100%" class="omvDashboardContent">
+                            <HBox id="vdWelcomeBanner" width="100%" justifyContent="SpaceBetween" alignItems="Center" class="omvWelcomeBanner">
+                                <VBox>
+                                    <Text id="vdWelcomeEyebrow" text="OMVERRO PROCUREMENT HUB" class="omvWelcomeEyebrow"/>
+                                    <Title id="vdWelcomeTitle" text="Hi, welcome to your Vendor workspace!" level="H2" class="omvWelcomeTitle"/>
+                                    <Text id="vdWelcomeDescription" text="Manage purchase orders, quotations, deliveries, invoices and supplier activities." class="omvWelcomeDescription"/>
+                                </VBox>
+                                <HBox alignItems="Center" class="omvWelcomeActions">
+                                    <Button id="vdRecapButton" text="Recap" type="Emphasized" press=".onRecap"/>
+                                    <Button id="vdSettingsButton" text="My Home Settings" type="Default" press=".onHomeSettings"/>
+                                </HBox>
+                            </HBox>
+
+                            <VBox id="vdTodoSection" class="omvSection">
+                                <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                    <Title id="vdTodoTitle" text="To-Dos" level="H2"/>
+                                    <Button id="vdRefreshButton" text="now" icon="sap-icon://refresh" type="Transparent" press=".onRefreshDashboard"/>
+                                </HBox>
+                                <HBox id="vdTodoTabs" class="omvTabRow">
+                                    <Button id="vdTasksTab" text="Tasks (0)" type="Transparent" class="omvTabActive"/>
+                                    <Button id="vdSituationsTab" text="Situations (0)" type="Transparent" class="omvTabButton"/>
+                                </HBox>
+                                <Panel id="vdTodoEmptyPanel" class="omvEmptyPanel">
+                                    <content>
+                                        <VBox alignItems="Center" justifyContent="Center" class="omvEmptyContent">
+                                            <Title text="You don't have any new tasks." level="H4"/>
+                                            <Text text="You will see them here."/>
+                                        </VBox>
+                                    </content>
+                                </Panel>
+                            </VBox>
+
+                            <layout:Grid id="vdLowerDashboardGrid" defaultSpan="XL6 L6 M12 S12" hSpacing="1" vSpacing="1" class="omvLowerGrid">
+                                <VBox id="vdNewsSection" class="omvSection">
+                                    <Title text="News" level="H2"/>
+                                    <Panel id="vdNewsPanel" class="omvNewsPanel">
+                                        <content>
+                                            <VBox>
+                                                <HBox class="omvNewsVisual" alignItems="Center" justifyContent="Center">
+                                                    <Title text="OMVERRO  |  PROCUREMENT UPDATES" level="H3"/>
+                                                </HBox>
+                                                <VBox class="omvNewsCopy">
+                                                    <Title text="No Updates at This Time" level="H4"/>
+                                                    <Text text="You do not have any new news."/>
+                                                </VBox>
+                                            </VBox>
+                                        </content>
+                                    </Panel>
+                                </VBox>
+
+                                <VBox id="vdPagesSection" class="omvSection">
+                                    <Title text="Pages" level="H2"/>
+                                    <layout:Grid id="vdDashboardTilesGrid" defaultSpan="XL3 L3 M6 S6" hSpacing="1" vSpacing="1" class="omvTilesGrid">
+                                        
+                            <Panel id="vdTilePanel1" class="omvTilePanel omvTileBlue" backgroundDesign="Solid">
+                                <content>
+                                    <Button id="vdTile1" text="Purchase Orders\nView received orders" icon="sap-icon://cart" type="Transparent"
+                                        class="omvDashboardTile" press=".onDashboardTilePress">
+                                        <customData>
+                                            <core:CustomData key="navKey" value="purchaseOrders" writeToDom="false"/>
+                                            <core:CustomData key="navTitle" value="Purchase Orders" writeToDom="false"/>
+                                        </customData>
+                                    </Button>
+                                </content>
+                            </Panel>
+                            <Panel id="vdTilePanel2" class="omvTilePanel omvTilePink" backgroundDesign="Solid">
+                                <content>
+                                    <Button id="vdTile2" text="Acknowledgements\nConfirm purchase orders" icon="sap-icon://accept" type="Transparent"
+                                        class="omvDashboardTile" press=".onDashboardTilePress">
+                                        <customData>
+                                            <core:CustomData key="navKey" value="acknowledgements" writeToDom="false"/>
+                                            <core:CustomData key="navTitle" value="Acknowledgements" writeToDom="false"/>
+                                        </customData>
+                                    </Button>
+                                </content>
+                            </Panel>
+                            <Panel id="vdTilePanel3" class="omvTilePanel omvTileOrange" backgroundDesign="Solid">
+                                <content>
+                                    <Button id="vdTile3" text="RFQs &amp; Quotations\nRespond to buyer RFQs" icon="sap-icon://document-text" type="Transparent"
+                                        class="omvDashboardTile" press=".onDashboardTilePress">
+                                        <customData>
+                                            <core:CustomData key="navKey" value="quotations" writeToDom="false"/>
+                                            <core:CustomData key="navTitle" value="RFQs &amp; Quotations" writeToDom="false"/>
+                                        </customData>
+                                    </Button>
+                                </content>
+                            </Panel>
+                            <Panel id="vdTilePanel4" class="omvTilePanel omvTilePurple" backgroundDesign="Solid">
+                                <content>
+                                    <Button id="vdTile4" text="Create ASN\nCreate shipment notice" icon="sap-icon://shipping-status" type="Transparent"
+                                        class="omvDashboardTile" press=".onDashboardTilePress">
+                                        <customData>
+                                            <core:CustomData key="navKey" value="createASN" writeToDom="false"/>
+                                            <core:CustomData key="navTitle" value="Create ASN" writeToDom="false"/>
+                                        </customData>
+                                    </Button>
+                                </content>
+                            </Panel>
+                            <Panel id="vdTilePanel5" class="omvTilePanel omvTileRed" backgroundDesign="Solid">
+                                <content>
+                                    <Button id="vdTile5" text="Delivery Tracking\nTrack shipments" icon="sap-icon://shipping-status" type="Transparent"
+                                        class="omvDashboardTile" press=".onDashboardTilePress">
+                                        <customData>
+                                            <core:CustomData key="navKey" value="deliveryTracking" writeToDom="false"/>
+                                            <core:CustomData key="navTitle" value="Delivery Tracking" writeToDom="false"/>
+                                        </customData>
+                                    </Button>
+                                </content>
+                            </Panel>
+                            <Panel id="vdTilePanel6" class="omvTilePanel omvTileTeal" backgroundDesign="Solid">
+                                <content>
+                                    <Button id="vdTile6" text="Product Catalogue\nManage products" icon="sap-icon://product" type="Transparent"
+                                        class="omvDashboardTile" press=".onDashboardTilePress">
+                                        <customData>
+                                            <core:CustomData key="navKey" value="catalogue" writeToDom="false"/>
+                                            <core:CustomData key="navTitle" value="Product Catalogue" writeToDom="false"/>
+                                        </customData>
+                                    </Button>
+                                </content>
+                            </Panel>
+                            <Panel id="vdTilePanel7" class="omvTilePanel omvTileMagenta" backgroundDesign="Solid">
+                                <content>
+                                    <Button id="vdTile7" text="Invoices\nSubmit and track invoices" icon="sap-icon://receipt" type="Transparent"
+                                        class="omvDashboardTile" press=".onDashboardTilePress">
+                                        <customData>
+                                            <core:CustomData key="navKey" value="invoices" writeToDom="false"/>
+                                            <core:CustomData key="navTitle" value="Invoices" writeToDom="false"/>
+                                        </customData>
+                                    </Button>
+                                </content>
+                            </Panel>
+                            <Panel id="vdTilePanel8" class="omvTilePanel omvTileGreen" backgroundDesign="Solid">
+                                <content>
+                                    <Button id="vdTile8" text="Reports\nVendor performance" icon="sap-icon://business-objects-experience" type="Transparent"
+                                        class="omvDashboardTile" press=".onDashboardTilePress">
+                                        <customData>
+                                            <core:CustomData key="navKey" value="reports" writeToDom="false"/>
+                                            <core:CustomData key="navTitle" value="Reports" writeToDom="false"/>
+                                        </customData>
+                                    </Button>
+                                </content>
+                            </Panel>
+                                    </layout:Grid>
+                                </VBox>
+                            </layout:Grid>
+
+                            <VBox id="vdOverviewSection" class="omvSection">
+                                <Title text="Business Overview" level="H2"/>
+                                <layout:Grid id="vdKpiGrid" defaultSpan="XL3 L3 M6 S12" hSpacing="1" vSpacing="1">
+                                    
+                            <Panel id="vdKpi1" headerText="Active Purchase Orders" class="omvKpiPanel">
+                                <content>
+                                    <VBox>
+                                        <ObjectNumber number="12" emphasized="true"/>
+                                        <Text text="Orders received"/>
+                                    </VBox>
+                                </content>
+                            </Panel>
+                            <Panel id="vdKpi2" headerText="Pending Acknowledgements" class="omvKpiPanel">
+                                <content>
+                                    <VBox>
+                                        <ObjectNumber number="3" emphasized="true" state="Warning"/>
+                                        <Text text="Require your action"/>
+                                    </VBox>
+                                </content>
+                            </Panel>
+                            <Panel id="vdKpi3" headerText="Open Invoices" class="omvKpiPanel">
+                                <content>
+                                    <VBox>
+                                        <ObjectNumber number="5" emphasized="true"/>
+                                        <Text text="Awaiting payment"/>
+                                    </VBox>
+                                </content>
+                            </Panel>
+                            <Panel id="vdKpi4" headerText="Pending RFQs" class="omvKpiPanel">
+                                <content>
+                                    <VBox>
+                                        <ObjectNumber number="4" emphasized="true" state="Success"/>
+                                        <Text text="Quotations required"/>
+                                    </VBox>
+                                </content>
+                            </Panel>
+                                </layout:Grid>
+                            </VBox>
+
+                            <Panel id="vdRecentPanel" headerText="Recent Purchase Orders" class="omvSection">
+                                <content>
+                                    <Table id="vdRecentTable" inset="false">
+                                        <columns><Column><Text text="PO Number"/></Column><Column><Text text="Buyer"/></Column><Column><Text text="Delivery Date"/></Column><Column><Text text="Amount"/></Column><Column><Text text="Status"/></Column></columns>
+                                        <items><ColumnListItem id="vdRecentRow1"><cells><Text text="4500001001"/><Text text="ABC Manufacturing"/><Text text="15 Dec 2026"/><Text text="₹85,000"/><ObjectStatus text="Pending" state="Warning"/></cells></ColumnListItem><ColumnListItem id="vdRecentRow2"><cells><Text text="4500001002"/><Text text="Global Industries"/><Text text="18 Dec 2026"/><Text text="₹1,25,000"/><ObjectStatus text="Acknowledged" state="Success"/></cells></ColumnListItem><ColumnListItem id="vdRecentRow3"><cells><Text text="4500001003"/><Text text="Tech Solutions"/><Text text="22 Dec 2026"/><Text text="₹64,500"/><ObjectStatus text="Shipped" state="Information"/></cells></ColumnListItem></items>
+                                    </Table>
+                                </content>
+                            </Panel>
+                        </VBox>
+
+                        <VBox id="vdModulePageHost" width="100%" visible="false" class="omvModuleHost"/>
+                    </VBox>
+                </content>
+            </Page>
+        </tnt:mainContents>
+    </tnt:ToolPage>
+</mvc:View>

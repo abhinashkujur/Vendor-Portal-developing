@@ -1,0 +1,154 @@
+{
+    "_version": "1.60.0",
+    "sap.app": {
+        "id": "com.omverro.portal",
+        "type": "application",
+        "i18n": {
+            "bundleName": "com.omverro.portal.i18n.i18n",
+            "supportedLocales": [
+                ""
+            ],
+            "fallbackLocale": ""
+        },
+        "applicationVersion": {
+            "version": "1.0.0"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}"
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": false,
+        "dependencies": {
+            "minUI5Version": "1.136.0",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {},
+                "sap.ui.layout": {},
+                "sap.tnt": {},
+                "sap.f": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "config": {
+            "apiBaseUrl": "/api/v1"
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "com.omverro.portal.i18n.i18n",
+                    "async": true,
+                    "supportedLocales": [
+                        ""
+                    ],
+                    "fallbackLocale": ""
+                }
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                },
+                {
+                    "uri": "buyer/css/style.css"
+                },
+                {
+                    "uri": "vendor/css/style.css"
+                }
+            ]
+        },
+        "rootView": {
+            "viewName": "com.omverro.portal.view.App",
+            "type": "XML",
+            "id": "app",
+            "async": true
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "type": "View",
+                "viewType": "XML",
+                "path": "com.omverro.portal.view",
+                "controlId": "rootApp",
+                "controlAggregation": "pages",
+                "transition": "show",
+                "async": true,
+                "bypassed": {
+                    "target": "notFound"
+                }
+            },
+            "routes": [
+                {
+                    "name": "login",
+                    "pattern": "",
+                    "target": "login"
+                },
+                {
+                    "name": "register",
+                    "pattern": "register",
+                    "target": "register"
+                },
+                {
+                    "name": "home",
+                    "pattern": "{workspace}",
+                    "target": "home"
+                },
+                {
+                    "name": "feature",
+                    "pattern": "{workspace}/{section}/{feature}",
+                    "target": "feature"
+                }
+            ],
+            "targets": {
+                "login": {
+                    "id": "login",
+                    "name": "Login",
+                    "level": 1
+                },
+                "register": {
+                    "id": "register",
+                    "name": "Register",
+                    "level": 2
+                },
+                "shell": {
+                    "id": "shell",
+                    "name": "Shell",
+                    "level": 3
+                },
+                "home": {
+                    "id": "home",
+                    "name": "Home",
+                    "parent": "shell",
+                    "controlId": "shellNavContainer",
+                    "controlAggregation": "pages",
+                    "level": 4
+                },
+                "feature": {
+                    "id": "feature",
+                    "name": "Feature",
+                    "parent": "shell",
+                    "controlId": "shellNavContainer",
+                    "controlAggregation": "pages",
+                    "level": 5
+                },
+                "notFound": {
+                    "id": "notFound",
+                    "name": "NotFound",
+                    "transition": "show"
+                }
+            }
+        }
+    }
+}

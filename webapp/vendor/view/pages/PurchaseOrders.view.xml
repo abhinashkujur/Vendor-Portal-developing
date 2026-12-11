@@ -1,0 +1,45 @@
+<mvc:View
+    controllerName="com.omverro.portal.vendor.controller.ModulePage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="vendorpurchaseOrdersPage" title="Purchase Orders" showNavButton="false">
+        <content>
+            <VBox id="vendorpurchaseOrdersContent" width="100%" class="sapUiResponsiveContentPadding">
+                <Title id="vendorpurchaseOrdersTitle" text="Purchase Orders" level="H1"/>
+                <Text id="vendorpurchaseOrdersDescription" text="Review purchase orders received from buyers, including delivery dates, values and fulfilment status." class="sapUiSmallMarginBottom"/>
+                <MessageStrip id="vendorpurchaseOrdersInfo" text="This vendor workspace is ready for its business form, workflow and backend data integration." type="Information" showIcon="true" showCloseButton="false" class="sapUiSmallMarginBottom"/>
+                <Toolbar id="vendorpurchaseOrdersToolbar">
+                    <Title id="vendorpurchaseOrdersWorklistTitle" text="Worklist" level="H2"/>
+                    <ToolbarSpacer/>
+                    <Button id="vendorpurchaseOrdersAction" text="View Purchase Orders" icon="sap-icon://add" type="Emphasized" press=".onPrimaryAction"/>
+                </Toolbar>
+                <Table id="vendorpurchaseOrdersTable" inset="false" growing="true" growingThreshold="10">
+                    <columns>
+                        <Column id="vendorpurchaseOrdersRefCol"><Text text="Reference"/></Column>
+                        <Column id="vendorpurchaseOrdersDescCol"><Text text="Description"/></Column>
+                        <Column id="vendorpurchaseOrdersOwnerCol"><Text text="Owner / Supplier"/></Column>
+                        <Column id="vendorpurchaseOrdersStatusCol"><Text text="Status"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem id="vendorpurchaseOrdersRow1">
+                            <cells>
+                                <Text text="OMV-0001"/>
+                                <Text text="Purchase Orders sample record"/>
+                                <Text text="Sample business partner"/>
+                                <ObjectStatus text="In Progress" state="Warning"/>
+                            </cells>
+                        </ColumnListItem>
+                        <ColumnListItem id="vendorpurchaseOrdersRow2">
+                            <cells>
+                                <Text text="OMV-0002"/>
+                                <Text text="Sample record – replace with live data"/>
+                                <Text text="Sample business partner"/>
+                                <ObjectStatus text="Completed" state="Success"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

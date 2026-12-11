@@ -1,0 +1,45 @@
+<mvc:View
+    controllerName="com.omverro.portal.vendor.controller.ModulePage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="vendorcreditNotesPage" title="Credit Notes" showNavButton="false">
+        <content>
+            <VBox id="vendorcreditNotesContent" width="100%" class="sapUiResponsiveContentPadding">
+                <Title id="vendorcreditNotesTitle" text="Credit Notes" level="H1"/>
+                <Text id="vendorcreditNotesDescription" text="Create and track credit notes issued to buyers." class="sapUiSmallMarginBottom"/>
+                <MessageStrip id="vendorcreditNotesInfo" text="This vendor workspace is ready for its business form, workflow and backend data integration." type="Information" showIcon="true" showCloseButton="false" class="sapUiSmallMarginBottom"/>
+                <Toolbar id="vendorcreditNotesToolbar">
+                    <Title id="vendorcreditNotesWorklistTitle" text="Worklist" level="H2"/>
+                    <ToolbarSpacer/>
+                    <Button id="vendorcreditNotesAction" text="Create Credit Note" icon="sap-icon://add" type="Emphasized" press=".onPrimaryAction"/>
+                </Toolbar>
+                <Table id="vendorcreditNotesTable" inset="false" growing="true" growingThreshold="10">
+                    <columns>
+                        <Column id="vendorcreditNotesRefCol"><Text text="Reference"/></Column>
+                        <Column id="vendorcreditNotesDescCol"><Text text="Description"/></Column>
+                        <Column id="vendorcreditNotesOwnerCol"><Text text="Owner / Supplier"/></Column>
+                        <Column id="vendorcreditNotesStatusCol"><Text text="Status"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem id="vendorcreditNotesRow1">
+                            <cells>
+                                <Text text="OMV-0001"/>
+                                <Text text="Credit Notes sample record"/>
+                                <Text text="Sample business partner"/>
+                                <ObjectStatus text="In Progress" state="Warning"/>
+                            </cells>
+                        </ColumnListItem>
+                        <ColumnListItem id="vendorcreditNotesRow2">
+                            <cells>
+                                <Text text="OMV-0002"/>
+                                <Text text="Sample record – replace with live data"/>
+                                <Text text="Sample business partner"/>
+                                <ObjectStatus text="Completed" state="Success"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

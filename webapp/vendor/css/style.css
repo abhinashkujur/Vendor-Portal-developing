@@ -1,0 +1,261 @@
+/* OMVERRO Buyer and Vendor shell */
+html, body, #content, .sapMApp, .sapMPage, .sapTntToolPage {
+    min-height: 100%;
+}
+.sapTntToolPage {
+    background: #f1f2f4;
+}
+.omvShell {
+    min-height: 100%;
+    background: #f1f2f4;
+}
+.omvTopHeader.sapMTB {
+    height: 3rem;
+    min-height: 3rem;
+    padding: 0 1rem;
+    background: #fff;
+    border-bottom: 1px solid #d8dce1;
+    box-shadow: 0 1px 2px rgba(20, 35, 50, .06);
+}
+.omvMenuButton {
+    margin-right: .35rem;
+}
+.omvCompanyMark {
+    display: inline-block !important;
+    width: 223px !important;
+    height: 100px !important;
+    min-width: 223px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    border-radius: 10px !important;
+    margin-right: .45rem !important;
+    background: #fff !important;
+}
+.omvCompanyBlock {
+    min-width: 15rem;
+}
+.omvCompanyBlock .sapMTitle {
+    color: #123b63;
+    font-size: .98rem;
+    font-weight: 700;
+}
+.omvWorkspaceButton .sapMBtnContent {
+    font-weight: 700;
+    color: #172b3d;
+}
+.omvCurrentPage .sapMBtnContent {
+    color: #1d2939;
+    font-weight: 600;
+}
+.omvUserAvatar {
+    margin-left: .4rem;
+    background: #d8efff !important;
+    color: #0866b2 !important;
+}
+.omvPageTabBar.sapMTB {
+    min-height: 2.55rem;
+    height: 2.55rem;
+    padding: 0 1.35rem;
+    background: #fff;
+    border-bottom: 1px solid #d5d9de;
+}
+.omvPageTabActive .sapMBtnInner {
+    height: 2.5rem;
+    border: 0 !important;
+    border-bottom: 3px solid #0a6ed1 !important;
+    border-radius: 0 !important;
+    color: #0a6ed1 !important;
+    font-weight: 700;
+    background: transparent !important;
+}
+.omvDashboardContent {
+    padding: 1rem 1.5rem 2rem;
+    box-sizing: border-box;
+    gap: 1rem;
+}
+.omvWelcomeBanner {
+    min-height: 5.4rem;
+    box-sizing: border-box;
+    padding: 1rem 1.2rem;
+    border-radius: 1rem;
+    color: #fff;
+    background: linear-gradient(110deg, #0877ee 0%, #0753a6 62%, #073d78 100%);
+    box-shadow: 0 2px 5px rgba(16, 42, 67, .18);
+}
+.omvWelcomeBanner .sapMTitle,
+.omvWelcomeBanner .sapMText {
+    color: #fff !important;
+}
+.omvWelcomeEyebrow {
+    font-size: .78rem;
+    opacity: .9;
+    font-weight: 600;
+}
+.omvWelcomeTitle {
+    font-size: 1.35rem !important;
+    font-weight: 700 !important;
+    margin-top: .1rem;
+}
+.omvWelcomeDescription {
+    font-size: .85rem;
+    opacity: .94;
+}
+.omvWelcomeActions {
+    gap: .45rem;
+}
+.omvWelcomeActions .sapMBtnInner {
+    border-radius: .5rem;
+}
+.omvSection {
+    gap: .55rem;
+}
+.omvSection > .sapMTitle,
+.omvSection .sapMTitle {
+    color: #1b2733;
+}
+.omvTabRow {
+    gap: .6rem;
+    border-bottom: 1px solid #d9dde2;
+}
+.omvTabActive .sapMBtnInner {
+    color: #0a6ed1 !important;
+    font-weight: 700;
+    border: 0 !important;
+    border-bottom: 3px solid #0a6ed1 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+.omvTabButton .sapMBtnInner {
+    border: 0 !important;
+    background: transparent !important;
+    color: #273746;
+}
+.omvEmptyPanel,
+.omvNewsPanel,
+.omvKpiPanel,
+.omvTilePanel {
+    border: 1px solid #d8dde3;
+    border-radius: .85rem;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(18, 38, 63, .10);
+}
+.omvEmptyContent {
+    min-height: 4.4rem;
+    padding: .5rem;
+}
+.omvEmptyContent .sapMTitle {
+    font-size: 1rem;
+}
+.omvEmptyContent .sapMText {
+    color: #596675;
+    font-size: .85rem;
+}
+.omvLowerGrid {
+    margin-top: .4rem;
+}
+.omvNewsVisual {
+    min-height: 6.2rem;
+    background: linear-gradient(125deg, #092a56, #0875d1 45%, #1b2552);
+    color: #fff;
+    padding: 1rem;
+}
+.omvNewsVisual .sapMTitle {
+    color: #fff !important;
+    letter-spacing: .06em;
+    text-align: center;
+}
+.omvNewsCopy {
+    padding: .65rem .85rem .85rem;
+    background: #fff;
+}
+.omvNewsCopy .sapMTitle {
+    font-size: .95rem;
+}
+.omvNewsCopy .sapMText {
+    color: #596675;
+    font-size: .85rem;
+}
+.omvTilesGrid {
+    width: 100%;
+}
+.omvTilePanel {
+    min-height: 7rem;
+}
+.omvTilePanel .sapMPanelContent {
+    padding: 0 !important;
+    height: 100%;
+}
+.omvDashboardTile.sapMBtn {
+    width: 100%;
+    height: 7rem;
+}
+.omvDashboardTile .sapMBtnInner {
+    width: 100%;
+    height: 7rem;
+    min-height: 7rem;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: #fff !important;
+    background: transparent !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: .4rem;
+    white-space: normal;
+    padding: .5rem;
+}
+.omvDashboardTile .sapMBtnContent,
+.omvDashboardTile .sapMBtnIcon {
+    color: #fff !important;
+    font-weight: 700;
+    text-align: center;
+    white-space: pre-line;
+    line-height: 1.25;
+}
+.omvDashboardTile .sapMBtnIcon {
+    font-size: 1.35rem;
+    margin: 0 !important;
+}
+.omvTileBlue { background: #0758c9 !important; }
+.omvTilePink { background: #d80d79 !important; }
+.omvTileOrange { background: #c45b00 !important; }
+.omvTilePurple { background: #7900a6 !important; }
+.omvTileRed { background: #ae2a0b !important; }
+.omvTileTeal { background: #07828c !important; }
+.omvTileMagenta { background: #c400c9 !important; }
+.omvTileGreen { background: #168a21 !important; }
+.omvKpiPanel .sapMPanelHdr {
+    background: #fff;
+    font-weight: 700;
+}
+.omvKpiPanel .sapMPanelContent {
+    padding: .8rem 1rem;
+}
+.omvKpiPanel .sapMObjectNumberText {
+    font-size: 1.7rem;
+}
+.omvModuleHost {
+    padding: 1.5rem;
+    box-sizing: border-box;
+}
+@media (max-width: 700px) {
+    .omvCompanyBlock { min-width: 0; }
+    .omvCompanyBlock .sapMTitle { font-size: .78rem; }
+    .omvWelcomeBanner { align-items: flex-start; gap: .8rem; flex-direction: column; }
+    .omvDashboardContent { padding: .7rem; }
+    .omvWelcomeActions { flex-wrap: wrap; }
+}
+
+/* Keep the My Home bar visible while the dashboard content scrolls. */
+.omvPageTabBar.sapMTB {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #dadde0 !important;
+}
+

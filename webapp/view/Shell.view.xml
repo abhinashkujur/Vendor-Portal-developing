@@ -1,0 +1,38 @@
+<mvc:View
+    controllerName="com.omverro.portal.controller.Shell"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:tnt="sap.tnt"
+    xmlns="sap.m"
+    displayBlock="true">
+    <tnt:ToolPage id="toolPage" sideExpanded="false" class="omvToolPage">
+        <tnt:header>
+            <tnt:ToolHeader id="shellHeader" class="omvShellHeader">
+                <Button id="shellMenuButton" icon="sap-icon://menu2" type="Transparent"
+                    press=".onToggleSideNavigation" tooltip="Toggle navigation">
+                    <layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+                </Button>
+                <Image id="shellLogo" src="img/omverro-logo.jpeg" alt="{i18n>appTitle}" decorative="false"
+                    class="omvShellLogo" press=".onGoHome" tooltip="{i18n>shell.goHome}">
+                    <layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+                </Image>
+                <Title id="shellTitle" text="{i18n>appTitle}" level="H1" class="omvShellTitle"
+                    visible="{= !${device>/system/phone} }">
+                    <layoutData><OverflowToolbarLayoutData priority="Disappear" /></layoutData>
+                </Title>
+                <ToolbarSpacer id="shellHeaderSpacer" />
+                <Button id="shellNotificationsButton" icon="sap-icon://bell" type="Transparent"
+                    press=".onOpenNotifications" tooltip="{i18n>shell.notifications}">
+                    <layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+                </Button>
+                <Avatar id="shellAvatar" initials="{ path: 'session>/fullName', formatter: '.formatter.initials' }"
+                    displaySize="XS" backgroundColor="Accent6" press=".onOpenUserMenu"
+                    tooltip="{session>/fullName}" ariaHasPopup="Menu">
+                    <layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+                </Avatar>
+            </tnt:ToolHeader>
+        </tnt:header>
+        <tnt:mainContents>
+            <NavContainer id="shellNavContainer" />
+        </tnt:mainContents>
+    </tnt:ToolPage>
+</mvc:View>

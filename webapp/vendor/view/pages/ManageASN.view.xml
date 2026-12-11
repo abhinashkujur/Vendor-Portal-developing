@@ -1,0 +1,45 @@
+<mvc:View
+    controllerName="com.omverro.portal.vendor.controller.ModulePage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="vendormanageASNPage" title="Manage ASN" showNavButton="false">
+        <content>
+            <VBox id="vendormanageASNContent" width="100%" class="sapUiResponsiveContentPadding">
+                <Title id="vendormanageASNTitle" text="Manage ASN" level="H1"/>
+                <Text id="vendormanageASNDescription" text="Review and update advance shipping notices submitted to buyers." class="sapUiSmallMarginBottom"/>
+                <MessageStrip id="vendormanageASNInfo" text="This vendor workspace is ready for its business form, workflow and backend data integration." type="Information" showIcon="true" showCloseButton="false" class="sapUiSmallMarginBottom"/>
+                <Toolbar id="vendormanageASNToolbar">
+                    <Title id="vendormanageASNWorklistTitle" text="Worklist" level="H2"/>
+                    <ToolbarSpacer/>
+                    <Button id="vendormanageASNAction" text="Manage ASN" icon="sap-icon://add" type="Emphasized" press=".onPrimaryAction"/>
+                </Toolbar>
+                <Table id="vendormanageASNTable" inset="false" growing="true" growingThreshold="10">
+                    <columns>
+                        <Column id="vendormanageASNRefCol"><Text text="Reference"/></Column>
+                        <Column id="vendormanageASNDescCol"><Text text="Description"/></Column>
+                        <Column id="vendormanageASNOwnerCol"><Text text="Owner / Supplier"/></Column>
+                        <Column id="vendormanageASNStatusCol"><Text text="Status"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem id="vendormanageASNRow1">
+                            <cells>
+                                <Text text="OMV-0001"/>
+                                <Text text="Manage ASN sample record"/>
+                                <Text text="Sample business partner"/>
+                                <ObjectStatus text="In Progress" state="Warning"/>
+                            </cells>
+                        </ColumnListItem>
+                        <ColumnListItem id="vendormanageASNRow2">
+                            <cells>
+                                <Text text="OMV-0002"/>
+                                <Text text="Sample record – replace with live data"/>
+                                <Text text="Sample business partner"/>
+                                <ObjectStatus text="Completed" state="Success"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

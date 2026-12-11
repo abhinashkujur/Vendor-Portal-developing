@@ -1,0 +1,58 @@
+<mvc:View
+    controllerName="com.omverro.portal.controller.Feature"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns:tnt="sap.tnt"
+    xmlns="sap.m">
+    <f:DynamicPage id="featurePage" toggleHeaderOnTitleClick="false" class="omvFeaturePage">
+        <f:title>
+            <f:DynamicPageTitle id="featureTitleBar">
+                <f:breadcrumbs>
+                    <Breadcrumbs id="featureBreadcrumbs" currentLocationText="{featureView>/title}">
+                        <Link id="featureCrumbHome" text="{i18n>nav.home}" press=".onNavHome" />
+                        <Link id="featureCrumbSection" text="{featureView>/sectionTitle}" enabled="false" />
+                    </Breadcrumbs>
+                </f:breadcrumbs>
+                <f:heading>
+                    <HBox alignItems="Center">
+                        <core:Icon id="featureIcon" src="{featureView>/icon}" size="1.5rem" class="sapUiSmallMarginEnd omvFeatureIcon" />
+                        <Title id="featureTitle" text="{featureView>/title}" level="H1" titleStyle="H3" wrapping="true" />
+                        <tnt:InfoLabel id="featureStatus" text="{i18n>feature.status.comingSoon}" colorScheme="5"
+                            displayOnly="true" class="sapUiSmallMarginBegin" />
+                    </HBox>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:header>
+            <f:DynamicPageHeader id="featureHeader" pinnable="false">
+                <Text id="featureDescription" text="{featureView>/description}" />
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <Table id="featureTable" growing="true" growingThreshold="20" sticky="ColumnHeaders,HeaderToolbar"
+                ariaLabelledBy="featureTitle" class="omvFeatureTable">
+                <headerToolbar>
+                    <OverflowToolbar id="featureToolbar">
+                        <Title id="featureTableTitle" text="{i18n>feature.records}" level="H2" titleStyle="H5" />
+                        <ToolbarSpacer />
+                        <Button id="featurePrimaryAction" text="{featureView>/actionText}" icon="sap-icon://add"
+                            type="Emphasized" enabled="false" tooltip="{i18n>feature.actionUnavailable}"
+                            visible="{= !!${featureView>/actionText} }" />
+                    </OverflowToolbar>
+                </headerToolbar>
+                <noData>
+                    <IllustratedMessage id="featureEmpty" illustrationType="sapIllus-NoEntries"
+                        title="{i18n>feature.empty.title}" description="{i18n>feature.empty.description}"
+                        enableVerticalResponsiveness="true">
+                        <additionalContent>
+                            <Button text="{i18n>feature.backHome}" press=".onNavHome" />
+                        </additionalContent>
+                    </IllustratedMessage>
+                </noData>
+            </Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

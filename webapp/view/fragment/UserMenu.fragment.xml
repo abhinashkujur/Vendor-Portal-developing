@@ -1,0 +1,22 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <ResponsivePopover id="userMenuPopover" placement="Bottom" showHeader="false" contentWidth="18rem"
+        class="omvUserMenu sapUiContentPadding">
+        <VBox alignItems="Center" class="omvUserMenuBody">
+            <Avatar initials="{ path: 'session>/fullName', formatter: '.formatter.initials' }"
+                displaySize="M" backgroundColor="Accent6" class="sapUiSmallMarginBottom" />
+            <Title id="userMenuName" text="{session>/fullName}" level="H2" titleStyle="H5" wrapping="true" textAlign="Center" />
+            <Text text="{session>/email}" textAlign="Center" class="omvUserMenuMuted" />
+            <Text text="{session>/companyName}" textAlign="Center" visible="{= !!${session>/companyName} }" class="sapUiTinyMarginTop" />
+            <ObjectStatus text="{ path: 'session>/roles', formatter: '.formatter.roleText' }" state="Information"
+                inverted="true" class="sapUiSmallMarginTop" />
+        </VBox>
+        <endButton>
+            <Button id="userMenuSignOut" text="{i18n>shell.signOut}" icon="sap-icon://log" type="Transparent" press=".onSignOut" />
+        </endButton>
+        <beginButton>
+            <Button text="{i18n>common.close}" type="Transparent" press=".onCloseUserMenu" visible="{device>/system/phone}" />
+        </beginButton>
+    </ResponsivePopover>
+</core:FragmentDefinition>

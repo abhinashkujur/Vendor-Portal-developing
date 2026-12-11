@@ -1,0 +1,45 @@
+<mvc:View
+    controllerName="com.omverro.portal.vendor.controller.ModulePage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="vendorinvoicesPage" title="Invoices" showNavButton="false">
+        <content>
+            <VBox id="vendorinvoicesContent" width="100%" class="sapUiResponsiveContentPadding">
+                <Title id="vendorinvoicesTitle" text="Invoices" level="H1"/>
+                <Text id="vendorinvoicesDescription" text="Prepare and track invoices submitted to buyers." class="sapUiSmallMarginBottom"/>
+                <MessageStrip id="vendorinvoicesInfo" text="This vendor workspace is ready for its business form, workflow and backend data integration." type="Information" showIcon="true" showCloseButton="false" class="sapUiSmallMarginBottom"/>
+                <Toolbar id="vendorinvoicesToolbar">
+                    <Title id="vendorinvoicesWorklistTitle" text="Worklist" level="H2"/>
+                    <ToolbarSpacer/>
+                    <Button id="vendorinvoicesAction" text="Create Invoice" icon="sap-icon://add" type="Emphasized" press=".onPrimaryAction"/>
+                </Toolbar>
+                <Table id="vendorinvoicesTable" inset="false" growing="true" growingThreshold="10">
+                    <columns>
+                        <Column id="vendorinvoicesRefCol"><Text text="Reference"/></Column>
+                        <Column id="vendorinvoicesDescCol"><Text text="Description"/></Column>
+                        <Column id="vendorinvoicesOwnerCol"><Text text="Owner / Supplier"/></Column>
+                        <Column id="vendorinvoicesStatusCol"><Text text="Status"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem id="vendorinvoicesRow1">
+                            <cells>
+                                <Text text="OMV-0001"/>
+                                <Text text="Invoices sample record"/>
+                                <Text text="Sample business partner"/>
+                                <ObjectStatus text="In Progress" state="Warning"/>
+                            </cells>
+                        </ColumnListItem>
+                        <ColumnListItem id="vendorinvoicesRow2">
+                            <cells>
+                                <Text text="OMV-0002"/>
+                                <Text text="Sample record – replace with live data"/>
+                                <Text text="Sample business partner"/>
+                                <ObjectStatus text="Completed" state="Success"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
